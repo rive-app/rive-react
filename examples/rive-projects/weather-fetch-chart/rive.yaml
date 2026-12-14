@@ -1,0 +1,10 @@
+name: weather_fetch_chart
+main: main
+artboard:
+  width: 640
+  height: 360
+  background: "#16181D"
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+scripting: wasm

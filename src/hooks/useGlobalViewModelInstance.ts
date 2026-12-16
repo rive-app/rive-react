@@ -5,20 +5,24 @@ import { scheduleBind } from '../bindScheduler';
 import { resolveViewModelInstance } from '../resolveViewModelInstance';
 
 /**
- * Creates and binds a *global* view model instance. Resolves an
- * instance from `viewModel` — default, or `{ useNew }` / `{ instanceName }` /
- * `{ instance }` (a caller-supplied view model instance). When
- * `params.rive` is set, registers it as the global `name` and schedules a
- * coalesced bind (see {@link scheduleBind}).
+ * Gets an instance for a global view model and, with `rive`, sets it as that
+ * global's instance and binds it. The main view model instance and the other
+ * globals are kept.
  *
- * To read an already-bound global view model instance instead, query rive directly
- * (rive.globalViewModelInstance(name)).
+ * To read the instance already bound to a global, use
+ * {@link Rive.globalViewModelInstance} instead. Like
+ * {@link useViewModelInstance}, each call gets its own copy, and the bind
+ * happens after the first frame is drawn.
  *
- * @param viewModel - ViewModel to resolve from (e.g. from useViewModel). May be
- *   null while it loads, or when supplying `params.instance` directly.
- * @param name - Name of the global view model to register under.
- * @param params - Which instance to resolve, and the Rive instance to register with.
- * @returns The resolved ViewModelInstance, or null if unavailable.
+ * @param viewModel - The view model to get the instance from, from
+ *   {@link useViewModel}. Can be `null` while it loads, or when you pass
+ *   your own `instance`.
+ * @param name - The name of the global view model.
+ * @param params - Which instance to use, and the Rive instance to set it on.
+ *   Leave out to get the default instance without setting it.
+ * @returns The instance, or `null` until it's available. It's returned even
+ *   if the file has no global view model named `name`, in which case
+ *   nothing is set.
  */
 export default function useGlobalViewModelInstance(
     viewModel: ViewModel | null,

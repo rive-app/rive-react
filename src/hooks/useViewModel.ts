@@ -3,13 +3,14 @@ import { Rive, ViewModel, EventType } from '@rive-app/canvas';
 import { UseViewModelParameters } from '../types';
 
 /**
- * Hook for fetching a ViewModel from a Rive instance.
+ * Gets a view model from the Rive instance's file, to get instances of with
+ * {@link useViewModelInstance}.
  *
- * @param rive - The Rive instance to retrieve the ViewModel from
- * @param params - Options for retrieving a ViewModel
- * @param params.name - When provided, specifies the name of the ViewModel to retrieve
- * @param params.useDefault - When true, uses the default ViewModel from the Rive instance
- * @returns The ViewModel or null if not found
+ * @param rive - The Rive instance. Can be `null` while it loads.
+ * @param params - Which view model to get. Leave out to get the view model
+ *   assigned to the current artboard in the editor.
+ * @returns The view model, or `null` until the file has loaded or if the
+ *   file has no such view model.
  */
 export default function useViewModel(
     rive: Rive | null,

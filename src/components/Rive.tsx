@@ -7,8 +7,10 @@ import useRive from '../hooks/useRive';
  * `className` and `style` go on the container `<div>` that sizes the canvas,
  * and everything else, children included, goes on the `<canvas>`.
  *
- * Props are read once, when the Rive instance is created, and later changes
- * are ignored, except for `animations` and `shouldResizeCanvasToContainer`.
+ * Rive instance configuration props are read once, when the instance is
+ * created, except for `animations` and `shouldResizeCanvasToContainer`.
+ * Forwarded canvas props, children, and applicable container styles still
+ * update on re-render.
  */
 export interface RiveProps {
   /** The URL of the `.riv` file to load, or its path in your public files. */

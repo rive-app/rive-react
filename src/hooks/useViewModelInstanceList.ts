@@ -12,7 +12,8 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"items"` or `"cart/items"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns The list's length, and functions to read and change it.
+ * @returns An object with `length`, and functions to read and change the
+ *   list.
  */
 export default function useViewModelInstanceList(
     path: string,

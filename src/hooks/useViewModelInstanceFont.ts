@@ -11,7 +11,8 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"titleFont"` or `"card/titleFont"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns A setter that takes a font from {@link decodeFont}.
+ * @returns An object with `setValue`, which takes a font from
+ *   {@link decodeFont}.
  */
 export default function useViewModelInstanceFont(
     path: string,

@@ -11,7 +11,7 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"mode"` or `"player/mode"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns The value's name, the values it can take, and a setter.
+ * @returns An object with `value`, `values` and `setValue`.
  */
 export default function useViewModelInstanceEnum(
   path: string,

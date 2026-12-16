@@ -2,40 +2,45 @@ import { Layout } from '@rive-app/canvas';
 import React, { ComponentProps } from 'react';
 import useRive from '../hooks/useRive';
 
+/**
+ * Props for the {@link Rive} component. It also takes any `<canvas>` prop:
+ * `className` and `style` go on the container `<div>` that sizes the canvas,
+ * and everything else, children included, goes on the `<canvas>`. `style`
+ * only applies when there's no `className`: with one, size the container
+ * in your CSS.
+ *
+ * Rive instance configuration props are read once, when the instance is
+ * created, except for `animations` and `shouldResizeCanvasToContainer`.
+ * Forwarded canvas props, children, and applicable container styles still
+ * update on re-render.
+ */
 export interface RiveProps {
-  /**
-   * URL of the Rive asset, or path to where the public asset is stored.
-   */
+  /** The URL of the `.riv` file to load, or its path in your public files. */
   src: string;
   /**
-   * Artboard to render from the Rive asset.
-   * Defaults to the first artboard created.
+   * The name of the artboard to display. Leave out to show the file's default
+   * artboard.
    */
   artboard?: string;
-  /**
-   * Name of the state machine to play.
-   */
+  /** The name of the state machine to play. */
   stateMachine?: string;
   /**
-   * Specify a starting animation to play.
-   *
-   * @deprecated Use the `stateMachine` prop to play a state machine instead.
-   * Support for starting playback with named animations will be removed in a
-   * future major version. See
-   * {@link https://rive.app/docs/editor/state-machine/state-machine} for more on
-   * setting up state machines in your Rive file.
+   * @deprecated Starting playback with named animations is deprecated and
+   *   will be removed in a future major version. Use
+   *   {@link RiveProps.stateMachine} instead.
    */
   animations?: string | string[];
   /**
-   * Specify a starting state machine to play.
-   *
-   * @deprecated Use `stateMachine` with a single state machine name instead.
-   * Support for playing multiple state machines at once will be removed in a
-   * future major version.
+   * @deprecated Playing several state machines at once is deprecated and will
+   *   be removed in a future major version. Use {@link RiveProps.stateMachine}
+   *   with a single name instead.
    */
   stateMachines?: string | string[];
   /**
-   * Specify a starting Layout object to set Fill and Alignment for the drawing surface. See docs at https://rive.app/docs/runtimes/react/layouts for more on layout configuration.
+   * How the artboard is fit and aligned in the canvas.
+   *
+   * @defaultValue `new Layout()`: {@link Fit.Contain}, {@link Alignment.Center}
+   * @see {@link https://rive.app/docs/runtimes/react/layouts}
    */
   layout?: Layout;
   /**
@@ -55,58 +60,76 @@ export interface RiveProps {
    */
   useOffscreenRenderer?: boolean;
   /**
-   * @experimental This API is early and may encounter breaking behavior change without a major version bump
+   * Renders GPU Canvas content, which draws through the runtime's deferred
+   * renderer. `@rive-app/react-webgl2` only.
    *
-   * Render GPU Canvas content, which draws through the runtime's deferred
-   * renderer. False by default.
+   * Turning it on makes `useOffscreenRenderer` default to `false`, since a
+   * GPU Canvas session records for a single `<canvas>`. Only turn it on for
+   * graphics that use GPU Canvas content. Each one takes its own WebGL
+   * context, and browsers cap how many a page can have, so turning it on for
+   * too many at once can throw.
    *
-   * IMPORTANT: Turning this on makes `useOffscreenRenderer` default to `false` for this
-   * component if it was not specified, since a GPU Canvas session records for a single `<canvas>` context. Highly recommended to
-   * only set `true` on this property for graphics that use GPU Canvas content, and leave
-   * `enableGPUCanvas` unset, or set to `false` for other graphics on the page.
-   *
-   * Each of these takes its own WebGL context, and browsers cap how many a page may
-   * have (the limit varies by browser), so enabling it on too many at once can throw.
+   * @defaultValue false
+   * @see {@link https://rive.app/docs/runtimes/react/gpu-canvas}
+   * @experimental
    */
   enableGPUCanvas?: boolean;
   /**
-   * @experimental (WebGL2 only) Renders with inkbleed antialiasing instead
-   * of MSAA. Fills that don't use the clockwise fill rule are converted to clockwise on a
-   * best-effort basis. False by default.
+   * Renders with inkbleed antialiasing instead of MSAA.
+   * `@rive-app/react-webgl2` only. Fills that don't use the clockwise fill
+   * rule are converted to clockwise on a best-effort basis.
    *
-   * IMPORTANT: Turning this on makes `useOffscreenRenderer` default to `false` for this
-   * component if it was not specified, since inkbleed needs a WebGL context of its own.
-   * 
-   * Each of these takes its own WebGL context, and browsers cap how many a page may
-   * have (the limit varies by browser), so enabling it on too many at once can throw.
+   * Turning it on makes `useOffscreenRenderer` default to `false`, since
+   * inkbleed needs a WebGL context of its own. Browsers cap how many contexts
+   * a page can have, so turning it on for too many at once can throw.
+   *
+   * @defaultValue false
+   * @experimental
    */
   enableInkbleed?: boolean;
   /**
-   * Specify whether to disable Rive listeners on the canvas, thus preventing any event listeners to be attached to the canvas element
+   * When true, turns off Rive Listeners: state machines don't receive
+   * pointer, keyboard or gamepad input, and no event listeners for them are
+   * attached to the canvas.
+   *
+   * @defaultValue false
    */
   shouldDisableRiveListeners?: boolean;
   /**
-   * Specify whether to resize the canvas to its container automatically
+   * Whether to size the canvas to its container `<div>` and resize it when
+   * the container changes size. Turn it off to size the canvas yourself.
+   *
+   * @defaultValue true
    */
   shouldResizeCanvasToContainer?: boolean;
   /**
-   * Enable Rive Events to be handled by the runtime. This means any special Rive Event may have
-   * functionality that can be invoked implicitly when detected.
+   * When true, the runtime acts on special Rive Events itself. For example,
+   * when the state machine reports an OpenUrlEvent, the browser may open its
+   * URL. Off by default to prevent unwanted side effects: handle these
+   * events by subscribing to {@link EventType.RiveEvent} instead.
    *
-   * For example, if during the render loop an OpenUrlEvent is detected, the
-   * browser may try to open the specified URL in the payload.
-   *
-   * This flag is false by default to prevent any unwanted behaviors from taking place.
-   * This means any special Rive Event will have to be handled manually by subscribing to
-   * EventType.RiveEvent
-   *
-   * @deprecated Rive Events are deprecated and will be removed in a future
-   * major version: please use data binding instead. See
-   * {@link https://rive.app/docs/runtimes/web/rive-events} for how to migrate.
+   * @defaultValue false
+   * @deprecated Subscribing to Rive Events at runtime is deprecated and will
+   *   be removed in a future major version. Use data binding instead. See
+   *   {@link https://rive.app/docs/editor/data-binding/migration-guide#communicating-with-code-via-events}.
    */
   automaticallyHandleEvents?: boolean;
 }
 
+/**
+ * Plays a Rive file in a canvas sized to a container `<div>`. It always
+ * autoplays. To control playback, read the Rive instance or use data binding,
+ * use {@link useRive} instead.
+ *
+ * The container fills its parent. Pass `className` to size it with your own
+ * CSS instead: the default size and any `style` are dropped, so give the
+ * class a width and height.
+ *
+ * @example
+ * ```tsx
+ * <Rive src="/hero.riv" stateMachine="Main" className="hero" />
+ * ```
+ */
 const Rive = ({
   src,
   artboard,

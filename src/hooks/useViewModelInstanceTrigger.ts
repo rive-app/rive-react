@@ -4,13 +4,15 @@ import { UseViewModelInstanceTriggerParameters, UseViewModelInstanceTriggerResul
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with trigger properties of a ViewModelInstance.
+ * Fires a trigger property of a view model instance, and calls you back when
+ * it fires.
  *
- * @param params - Parameters for interacting with trigger properties
- * @param params.path - Path to the trigger property (e.g. "onTap" or "group/onTap")
- * @param params.viewModelInstance - The ViewModelInstance containing the trigger property
- * @param params.onTrigger - Callback that runs when the trigger is fired
- * @returns An object with a trigger function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"onTap"` or `"button/onTap"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @param params - What to do when the trigger fires.
+ * @returns An object with `trigger`, which fires the trigger.
  */
 export default function useViewModelInstanceTrigger(
     path: string,

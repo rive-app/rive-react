@@ -4,11 +4,16 @@ import { UseViewModelInstanceArtboardResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with artboard properties of a ViewModelInstance.
+ * Sets an artboard property of a view model instance, to choose which
+ * artboard a nested artboard shows. Artboard properties are set-only, so
+ * there's no value to read.
  *
- * @param path - Path to the artboard property (e.g. "targetArtboard" or "group/artboard")
- * @param viewModelInstance - The ViewModelInstance containing the artboard property
- * @returns An object with a setter function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"slot"` or `"card/slot"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns An object with `setValue`, which takes an artboard from
+ *   {@link Rive.getBindableArtboard}.
  */
 export default function useViewModelInstanceArtboard(
     path: string,

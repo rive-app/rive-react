@@ -4,11 +4,14 @@ import { UseViewModelInstanceBooleanResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with boolean ViewModel instance properties.
+ * Reads and sets a boolean property of a view model instance. The component
+ * re-renders when the value changes, whether you set it or the graphic does.
  *
- * @param path - The path to the boolean property
- * @param viewModelInstance - The ViewModelInstance containing the boolean property to operate on
- * @returns An object with the boolean value and a setter function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"isOpen"` or `"menu/isOpen"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns An object with `value` and `setValue`.
  */
 export default function useViewModelInstanceBoolean(
     path: string,

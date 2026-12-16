@@ -4,11 +4,16 @@ import { UseViewModelInstanceColorResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with color properties of a ViewModelInstance.
+ * Reads and sets a color property of a view model instance. The component
+ * re-renders when the value changes, whether you set it or the graphic does.
  *
- * @param path - Path to the color property
- * @param viewModelInstance - The ViewModelInstance containing the color property
- * @returns An object with the color value and setter functions for different color formats
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"tint"` or `"button/tint"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns An object with `value`, an ARGB integer, and setters for it in
+ *   several forms: `setValue`, `setRgb`, `setRgba`, `setAlpha` and
+ *   `setOpacity`.
  */
 export default function useViewModelInstanceColor(
     path: string,

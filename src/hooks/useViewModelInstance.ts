@@ -5,15 +5,38 @@ import { scheduleBind } from '../bindScheduler';
 import { resolveViewModelInstance } from '../resolveViewModelInstance';
 
 /**
- * Hook for fetching a ViewModelInstance from a ViewModel.
+ * Gets an instance of a view model and, with `rive`, binds it to the Rive
+ * instance so its properties drive the graphic. Read and set its properties
+ * with hooks such as {@link useViewModelInstanceNumber}.
  *
- * @param viewModel - The ViewModel to get an instance from
- * @param params - Options for retrieving a ViewModelInstance
- * @param params.name - When provided, specifies the name of the instance to retrieve
- * @param params.useDefault - When true, uses the default instance from the ViewModel
- * @param params.useNew - When true, creates a new instance of the ViewModel
- * @param params.rive - If provided, automatically binds the instance to this Rive instance
- * @returns The ViewModelInstance or null if not found
+ * Each call gets its own copy, so two components that call this hook with
+ * the same parameters don't share an instance: get it once and pass it down.
+ * A new copy is made whenever a parameter changes.
+ *
+ * The bind happens after the first frame is drawn. To bind before it, use
+ * {@link UseRiveParameters.onRiveReady} instead.
+ *
+ * @param viewModel - The view model, from {@link useViewModel}. Can be
+ *   `null` while it loads.
+ * @param params - Which instance to get, and the Rive instance to bind it
+ *   to. Leave out to get the default instance without binding it.
+ * @returns The instance, or `null` until the view model has loaded or if
+ *   it has no such instance.
+ *
+ * @example
+ * ```tsx
+ * const { rive, RiveComponent } = useRive({
+ *   src: "/hero.riv",
+ *   stateMachine: "Main",
+ *   autoplay: true,
+ * });
+ * const viewModel = useViewModel(rive);
+ * const instance = useViewModelInstance(viewModel, { rive });
+ * const { value: score, setValue: setScore } = useViewModelInstanceNumber(
+ *   "score",
+ *   instance
+ * );
+ * ```
  */
 export default function useViewModelInstance(
     viewModel: ViewModel | null,

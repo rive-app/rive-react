@@ -122,19 +122,29 @@ export type RiveState = {
   RiveComponent: (props: ComponentProps<'canvas'>) => JSX.Element;
 };
 
+/**
+ * The parameters for {@link useRiveFile}: the web runtime's
+ * {@link RiveFileParameters}, without `onLoad` and `onLoadError`. Watch
+ * {@link RiveFileState.status} instead.
+ */
 export type UseRiveFileParameters = Partial<
   Omit<RiveFileParameters, 'onLoad' | 'onLoadError'>
 >;
 
+/**
+ * How far {@link useRiveFile} has got: `"idle"` before it starts, then
+ * `"loading"`, then `"success"` or `"failed"`.
+ */
 export type FileStatus = 'idle' | 'loading' | 'failed' | 'success';
 
-/**
- * @typedef RiveFileState
- * @property data - The RiveFile instance
- * @property status - The status of the file
- */
+/** What {@link useRiveFile} returns. */
 export type RiveFileState = {
+  /**
+   * The file, or `null` before loading starts. Wait for `status` to be
+   * `"success"` before passing it to {@link useRive}.
+   */
   riveFile: RiveFile | null;
+  /** How far loading the file has got. */
   status: FileStatus;
 };
 

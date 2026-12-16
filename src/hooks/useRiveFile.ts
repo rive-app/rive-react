@@ -8,13 +8,26 @@ import { EventType, RiveFile } from '@rive-app/canvas';
 import { safeCleanup } from '../utils';
 
 /**
- * Custom hook for initializing and managing a RiveFile instance within a component.
- * It sets up a RiveFile based on provided source parameters (URL or ArrayBuffer) and ensures
- * proper cleanup to avoid memory leaks when the component unmounts or inputs change.
+ * Loads a Rive file once, so several Rive instances can share it without
+ * fetching or parsing it again.
  *
- * @param params - Object containing parameters accepted by the Rive file in the @rive-app/canvas runtime,
+ * Changing `src`, `buffer` or `enableGPUCanvas` loads the file again; other
+ * changes are ignored. The file is cleaned up when the component unmounts or
+ * the file is loaded again. A file with `enableGPUCanvas` can't be shared:
+ * load it in each component that shows it.
  *
- * @returns {RiveFileState} Contains the active RiveFile instance (`riveFile`) and the loading status.
+ * @param params - What to load: `src` or `buffer`, and how.
+ * @returns The file and how far loading it has got.
+ *
+ * @example
+ * ```tsx
+ * const { riveFile, status } = useRiveFile({ src: "/hero.riv" });
+ * const { RiveComponent } = useRive(
+ *   status === "success" && riveFile ? { riveFile, autoplay: true } : null
+ * );
+ * ```
+ *
+ * @see {@link https://rive.app/docs/runtimes/react/caching-a-rive-file}
  */
 function useRiveFile(params: UseRiveFileParameters): RiveFileState {
   const [riveFile, setRiveFile] = useState<RiveFile | null>(null);

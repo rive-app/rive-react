@@ -12,7 +12,7 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"slot"` or `"card/slot"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns A setter that takes an artboard from
+ * @returns An object with `setValue`, which takes an artboard from
  *   {@link Rive.getBindableArtboard}.
  */
 export default function useViewModelInstanceArtboard(

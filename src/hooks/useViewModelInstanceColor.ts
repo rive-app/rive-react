@@ -11,8 +11,9 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"tint"` or `"button/tint"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns The value as an ARGB integer, and setters for it in several
- *   forms.
+ * @returns An object with `value`, an ARGB integer, and setters for it in
+ *   several forms: `setValue`, `setRgb`, `setRgba`, `setAlpha` and
+ *   `setOpacity`.
  */
 export default function useViewModelInstanceColor(
     path: string,

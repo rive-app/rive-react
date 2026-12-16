@@ -12,7 +12,7 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
  * @param params - What to do when the trigger fires.
- * @returns A function that fires the trigger.
+ * @returns An object with `trigger`, which fires the trigger.
  */
 export default function useViewModelInstanceTrigger(
     path: string,

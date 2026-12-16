@@ -11,7 +11,8 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"avatar"` or `"profile/avatar"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns A setter that takes an image from {@link decodeImage}.
+ * @returns An object with `setValue`, which takes an image from
+ *   {@link decodeImage}.
  */
 export default function useViewModelInstanceImage(
     path: string,

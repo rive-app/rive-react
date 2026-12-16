@@ -11,7 +11,7 @@ import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
  *   view model instances: `"isOpen"` or `"menu/isOpen"`.
  * @param viewModelInstance - The instance that holds the property, bound to
  *   a Rive instance. Can be `null` while it loads.
- * @returns The value and a setter.
+ * @returns An object with `value` and `setValue`.
  */
 export default function useViewModelInstanceBoolean(
     path: string,

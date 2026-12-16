@@ -5,7 +5,9 @@ import useRive from '../hooks/useRive';
 /**
  * Props for the {@link Rive} component. It also takes any `<canvas>` prop:
  * `className` and `style` go on the container `<div>` that sizes the canvas,
- * and everything else, children included, goes on the `<canvas>`.
+ * and everything else, children included, goes on the `<canvas>`. `style`
+ * only applies when there's no `className`: with one, size the container
+ * in your CSS.
  *
  * Rive instance configuration props are read once, when the instance is
  * created, except for `animations` and `shouldResizeCanvasToContainer`.
@@ -120,7 +122,8 @@ export interface RiveProps {
  * use {@link useRive} instead.
  *
  * The container fills its parent. Pass `className` to size it with your own
- * CSS instead: the default size goes, so give the class a width and height.
+ * CSS instead: the default size and any `style` are dropped, so give the
+ * class a width and height.
  *
  * @example
  * ```tsx

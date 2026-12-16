@@ -34,9 +34,10 @@ export type UseRiveParameters =
   | null;
 
 /**
- * Options for how {@link useRive} sizes and renders its canvas. Unlike
- * {@link UseRiveParameters}, changes to these take effect on the next render,
- * except for `useOffscreenRenderer`.
+ * Options for how {@link useRive} sizes and renders its canvas.
+ * `useOffscreenRenderer` is read when the Rive instance is created.
+ * `customDevicePixelRatio` changes apply on a device pixel ratio change
+ * event, rather than immediately on re-render.
  */
 export type UseRiveOptions = {
   /**

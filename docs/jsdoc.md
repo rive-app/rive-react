@@ -125,8 +125,10 @@ signature should be enough.
  *
  * @example
  * ```tsx
- * const { riveFile } = useRiveFile({ src: "/hero.riv" });
- * const { RiveComponent } = useRive({ riveFile, autoplay: true });
+ * const { riveFile, status } = useRiveFile({ src: "/hero.riv" });
+ * const { RiveComponent } = useRive(
+ *   status === "success" && riveFile ? { riveFile, autoplay: true } : null
+ * );
  * ```
  */
 ````

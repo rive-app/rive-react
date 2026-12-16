@@ -11,53 +11,44 @@ import useDevicePixelRatio from './useDevicePixelRatio';
 import useContainerSize from './useContainerSize';
 import { getOptions } from '../utils';
 
+/** What {@link useResizeCanvas} sizes, and when. */
 interface UseResizeCanvasProps {
   /**
-   * Whether or not Rive is loaded and renderer is associated with the canvas
+   * Whether the Rive instance has loaded. Nothing is sized until it has.
+   *
+   * @defaultValue false
    */
   riveLoaded: boolean;
-  /**
-   * Ref to the canvas element
-   */
+  /** The canvas to size, or `null` until it mounts. */
   canvasElem: HTMLCanvasElement | null;
-  /**
-   * Ref to the container element of the canvas
-   */
+  /** A ref to the canvas's container, whose size the canvas follows. */
   containerRef: MutableRefObject<HTMLElement | null>;
   /**
-   * (Optional) Callback to be invoked after the canvas has been resized due to a resize
-   * of its parent container. This is where you would want to reset the layout
-   * dimensions for the Rive renderer to dictate the new min/max bounds of the
-   * canvas.
-   *
-   * Using the high-level JS runtime, this might be a simple call to `rive.resizeToCanvas()`
-   * Using the low-level JSruntime, this might be invoking the renderer's `.align()` method
-   * with the Layout and min/max X/Y values of the canvas.
-   *
-   * @returns void
+   * Called after the canvas is first sized and after each resize. With a
+   * Rive instance, call {@link Rive.resizeToCanvas} here so the artboard is
+   * laid out for the new size.
    */
   onCanvasHasResized?: () => void;
   /**
-   * (Optional) Options passed to the useRive hook, including the shouldResizeCanvasToContainer option
-   * which prevents the canvas element from resizing to its parent container
+   * How to size the canvas. Only the sizing options apply:
+   * `shouldResizeCanvasToContainer`, `useDevicePixelRatio`,
+   * `customDevicePixelRatio` and `fitCanvasToArtboardHeight`.
    */
   options?: Partial<UseRiveOptions>;
   /**
-   * (Optional) AABB bounds of the artboard. If provided, the canvas will be sized to the artboard
-   * height if the fitCanvasToArtboardHeight option is true.
+   * The artboard's bounds, from {@link Rive.bounds}. Only needed with
+   * `fitCanvasToArtboardHeight`.
    */
   artboardBounds?: Bounds;
 }
 
 /**
- * Helper hook to listen for changes in the <canvas> parent container size and size the <canvas>
- * to match. If a resize event has occurred, a supplied callback (onCanvasHasResized)
- * will be inokved to allow for any re-calculation needed (i.e. Rive layout on the canvas).
+ * Sizes a canvas to its container, and resizes it when the container's size
+ * or the device pixel ratio changes. {@link useRive} and the `Rive`
+ * component already do this: use it when you create the Rive instance
+ * yourself.
  *
- * This hook is useful if you are not intending to use the `useRive` hook yourself, but still
- * want to use the auto-sizing logic on the canvas/container.
- *
- * @param props - Object to supply necessary props to the hook
+ * @param props - The canvas, its container, and how to size it.
  */
 export default function useResizeCanvas({
   riveLoaded = false,

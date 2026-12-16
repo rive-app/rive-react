@@ -10,15 +10,53 @@ import type {
 } from '@rive-app/canvas';
 import { ComponentProps, RefCallback } from 'react';
 
+/**
+ * The parameters for {@link useRive}: the web runtime's
+ * {@link RiveParameters}, without `canvas`, which comes from the canvas
+ * `useRive` renders. Pass `null` to wait: the Rive instance is created once
+ * this isn't `null`.
+ *
+ * One default differs from the web runtime: `useOffscreenRenderer` is `true`,
+ * unless `enableGPUCanvas` or `enableInkbleed` is on. See
+ * {@link UseRiveOptions.useOffscreenRenderer}.
+ */
 export type UseRiveParameters =
   | (Partial<Omit<RiveParameters, 'canvas'>> & {
+      /**
+       * Called with the Rive instance once its file has loaded, before the
+       * state machine first advances. Set up data binding here so it applies
+       * to the first frame: the view model hooks only bind after it's drawn.
+       *
+       * @see {@link https://rive.app/docs/runtimes/react/data-binding#binding-before-the-first-frame}
+       */
       onRiveReady?: (rive: Rive) => void;
     })
   | null;
 
+/**
+ * Options for how {@link useRive} sizes and renders its canvas. Unlike
+ * {@link UseRiveParameters}, changes to these take effect on the next render,
+ * except for `useOffscreenRenderer`.
+ */
 export type UseRiveOptions = {
+  /**
+   * Whether to scale the canvas's resolution by the device pixel ratio, so
+   * the graphic is sharp on high-density screens. The ratio is capped at 3.
+   *
+   * @defaultValue true
+   */
   useDevicePixelRatio: boolean;
+  /**
+   * A device pixel ratio to use instead of the screen's. Only applies when
+   * `useDevicePixelRatio` is on.
+   */
   customDevicePixelRatio: number;
+  /**
+   * When true, sets the container's height from its width and the artboard's
+   * aspect ratio, so the canvas has the artboard's shape.
+   *
+   * @defaultValue false
+   */
   fitCanvasToArtboardHeight: boolean;
   /**
    * For `@rive-app/react-webgl2`, share one WebGL context across every canvas
@@ -36,7 +74,20 @@ export type UseRiveOptions = {
    * `enableInkbleed` means inkbleed stays off.
    */
   useOffscreenRenderer: boolean;
+  /**
+   * Whether to size the canvas to its container and resize it when the
+   * container changes size. Needs {@link RiveState.setContainerRef} on the
+   * container, which {@link RiveState.RiveComponent} does for you.
+   *
+   * @defaultValue true
+   */
   shouldResizeCanvasToContainer: boolean;
+  /**
+   * Whether to stop rendering while the canvas is out of view, and start
+   * again when it's back.
+   *
+   * @defaultValue true
+   */
   shouldUseIntersectionObserver?: boolean;
 };
 
@@ -46,22 +97,28 @@ export type Dimensions = {
 };
 
 /**
- * @typedef RiveState
- * @property canvas - Canvas element the Rive Animation is attached to.
- * @property container - Container element of the canvas.
- * @property setCanvasRef - Ref callback to be passed to the canvas element.
- * @property setContainerRef - Ref callback to be passed to the container
- * element of the canvas. This is optional, however if not used then the hook
- * will not take care of automatically resizing the canvas to it's outer
- *   container if the window resizes.
- * @property rive - The loaded Rive Animation
+ * What {@link useRive} returns. Most apps only need `rive` and
+ * `RiveComponent`. The refs are for rendering your own `<canvas>` instead.
  */
 export type RiveState = {
+  /** The canvas element, or `null` until it mounts. */
   canvas: HTMLCanvasElement | null;
+  /** The canvas's container element, or `null` until it mounts. */
   container: HTMLElement | null;
+  /** A ref callback for your own `<canvas>`. */
   setCanvasRef: RefCallback<HTMLCanvasElement>;
+  /**
+   * A ref callback for the element around your own `<canvas>`. Without it,
+   * the canvas isn't sized to its container.
+   */
   setContainerRef: RefCallback<HTMLElement>;
+  /** The Rive instance, or `null` until its file has loaded. */
   rive: Rive | null;
+  /**
+   * A component that renders the canvas in a container `<div>`, with both
+   * refs set. It takes any `<canvas>` prop: `className` and `style` go on
+   * the container, and everything else on the `<canvas>`.
+   */
   RiveComponent: (props: ComponentProps<'canvas'>) => JSX.Element;
 };
 

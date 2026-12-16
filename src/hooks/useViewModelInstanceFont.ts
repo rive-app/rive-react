@@ -4,11 +4,14 @@ import { UseViewModelInstanceFontResult, RiveDecodedFont } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with font properties of a ViewModelInstance.
+ * Sets a font property of a view model instance. Font properties are
+ * set-only, so there's no value to read.
  *
- * @param path - Path to the font property (e.g. "boundFont" or "group/titleFont")
- * @param viewModelInstance - The ViewModelInstance containing the font property
- * @returns An object with a setter function to set a new font value
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"titleFont"` or `"card/titleFont"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns A setter that takes a font from {@link decodeFont}.
  */
 export default function useViewModelInstanceFont(
     path: string,

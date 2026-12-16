@@ -4,11 +4,14 @@ import { UseViewModelInstanceImageResult, RiveRenderImage } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with image properties of a ViewModelInstance.
+ * Sets an image property of a view model instance. Image properties are
+ * set-only, so there's no value to read.
  *
- * @param path - Path to the image property (e.g. "profileImage" or "group/avatar")
- * @param viewModelInstance - The ViewModelInstance containing the image property
- * @returns An object with a setter function to set a new image value
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"avatar"` or `"profile/avatar"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns A setter that takes an image from {@link decodeImage}.
  */
 export default function useViewModelInstanceImage(
     path: string,

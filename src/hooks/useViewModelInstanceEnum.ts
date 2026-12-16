@@ -4,12 +4,14 @@ import { UseViewModelInstanceEnumResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with enum properties of a ViewModelInstance.
+ * Reads and sets an enum property of a view model instance. The component
+ * re-renders when the value changes, whether you set it or the graphic does.
  *
- * @param params - Parameters for interacting with enum properties
- * @param params.path - Path to the enum property (e.g. "state" or "group/state")
- * @param params.viewModelInstance - The ViewModelInstance containing the enum property
- * @returns An object with the enum value, available values, and a setter function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"mode"` or `"player/mode"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns The value's name, the values it can take, and a setter.
  */
 export default function useViewModelInstanceEnum(
   path: string,

@@ -4,11 +4,15 @@ import { UseViewModelInstanceListResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with list properties of a ViewModelInstance.
+ * Reads and changes a list property of a view model instance. The component
+ * re-renders whenever the list changes, including a swap that keeps its
+ * length, whether you change it or the graphic does.
  *
- * @param path - Path to the property (e.g. "items" or "nested/items")
- * @param viewModelInstance - The ViewModelInstance containing the list property
- * @returns An object with the list length and manipulation functions
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"items"` or `"cart/items"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns The list's length, and functions to read and change it.
  */
 export default function useViewModelInstanceList(
     path: string,

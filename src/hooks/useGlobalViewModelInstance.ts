@@ -11,8 +11,9 @@ import { resolveViewModelInstance } from '../resolveViewModelInstance';
  *
  * To read the instance already bound to a global, use
  * {@link Rive.globalViewModelInstance} instead. Like
- * {@link useViewModelInstance}, each call gets its own copy, and the bind
- * happens after the first frame is drawn.
+ * {@link useViewModelInstance}, resolving from a view model gets a per-call
+ * copy. A supplied `instance` is used as-is and can be shared between calls.
+ * The bind happens after the first frame is drawn.
  *
  * @param viewModel - The view model to get the instance from, from
  *   {@link useViewModel}. Can be `null` while it loads, or when you pass

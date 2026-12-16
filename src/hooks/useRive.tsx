@@ -50,18 +50,31 @@ function RiveComponent({
 }
 
 /**
- * Custom Hook for loading a Rive file.
+ * Creates a Rive instance and a component to render its canvas. `rive` stays
+ * `null` until the file has loaded.
  *
- * Waits until the load event has fired before returning it.
- * We can then listen for changes to this animation in other hooks to detect
- * when it has loaded.
+ * `riveParams` is read once, when the canvas mounts, and later changes are
+ * ignored, except for `animations`. The Rive instance is cleaned up when the
+ * canvas unmounts. By default, it stops rendering while the canvas is out of
+ * view.
  *
- * @param riveParams - Object containing parameters accepted by the Rive object
- *   in the rive-js runtime, with the exception of Canvas as that is attached
- *   via the ref callback `setCanvasRef`.
+ * @param riveParams - What to load and play. Pass `null` to wait until you
+ *   have it.
+ * @param opts - How to size and render the canvas.
+ * @returns The Rive instance, the component to render, and refs for
+ *   rendering your own canvas instead.
  *
- * @param opts - Optional list of options that are specific for this hook.
- * @returns {RiveAnimationState}
+ * @example
+ * ```tsx
+ * function Hero() {
+ *   const { rive, RiveComponent } = useRive({
+ *     src: "/hero.riv",
+ *     stateMachine: "Main",
+ *     autoplay: true,
+ *   });
+ *   return <RiveComponent onClick={() => rive?.pause()} />;
+ * }
+ * ```
  */
 export default function useRive(
   riveParams?: UseRiveParameters,

@@ -118,7 +118,9 @@ export type RiveState = {
   /**
    * A component that renders the canvas in a container `<div>`, with both
    * refs set. It takes any `<canvas>` prop: `className` and `style` go on
-   * the container, and everything else on the `<canvas>`.
+   * the container, and everything else on the `<canvas>`. `style` only
+   * applies when there's no `className`: with one, size the container in
+   * your CSS. Without either, the container fills its parent.
    */
   RiveComponent: (props: ComponentProps<'canvas'>) => JSX.Element;
 };

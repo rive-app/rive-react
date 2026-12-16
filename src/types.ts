@@ -149,42 +149,113 @@ export type RiveFileState = {
 };
 
 /**
- * Parameters for useViewModel hook.
- *
- * @property name - When provided, specifies the name of the ViewModel to retrieve.
- * @property useDefault - When true, uses the default ViewModel from the Rive instance.
+ * Which view model {@link useViewModel} gets: one by `name`, or the default
+ * view model. Leave out to get the default.
  */
 export type UseViewModelParameters =
-  | { name: string; useDefault?: never }
-  | { useDefault?: boolean; name?: never };
+  | {
+      /** The name of the view model to get. */
+      name: string;
+      useDefault?: never;
+    }
+  | {
+      /**
+       * Whether to get the view model assigned to the current artboard in the
+       * editor. It's also what you get with no `name`.
+       */
+      useDefault?: boolean;
+      name?: never;
+    };
 
 /**
- * Parameters for useViewModelInstance hook.
- *
- * @property name - When provided, specifies the name of the instance to retrieve.
- * @property useDefault - When true, uses the default instance from the ViewModel.
- * @property useNew - When true, creates a new instance of the ViewModel.
- * @property rive - If provided, automatically binds the instance to this Rive instance.
+ * Which instance {@link useViewModelInstance} gets: one saved in the file by
+ * `name`, a new one with `useNew`, or the default instance. Leave out to get
+ * the default. Add `rive` to bind the instance to a Rive instance.
  */
 export type UseViewModelInstanceParameters =
-  | { name: string; useDefault?: never; useNew?: never; rive?: Rive | null }
-  | { useDefault?: boolean; name?: never; useNew?: never; rive?: Rive | null }
-  | { useNew?: boolean; name?: never; useDefault?: never; rive?: Rive | null };
+  | {
+      /** The name of an instance saved in the file. */
+      name: string;
+      useDefault?: never;
+      useNew?: never;
+      /**
+       * The Rive instance to bind it to, as its main view model instance.
+       * Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    }
+  | {
+      /**
+       * Whether to get the view model's default instance, as set in the
+       * editor. It's also what you get with no `name` or `useNew`.
+       */
+      useDefault?: boolean;
+      name?: never;
+      useNew?: never;
+      /**
+       * The Rive instance to bind it to, as its main view model instance.
+       * Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    }
+  | {
+      /**
+       * Whether to create a new instance, with each property at its type's
+       * default value, such as `0` or `""`.
+       */
+      useNew?: boolean;
+      name?: never;
+      useDefault?: never;
+      /**
+       * The Rive instance to bind it to, as its main view model instance.
+       * Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    };
 
 /**
- * Parameters for useGlobalViewModelInstance. Selects which instance to resolve
- * from the view model (default when none given); `rive` binds it.
- *
- * @property instanceName - Resolve the view model instance with this instance name.
- * @property useNew - Create a new blank instance of the view model.
- * @property instance - Register this caller-supplied instance directly. May be null while it loads.
- * @property rive - Registers the instance as the global and schedules a coalesced
- * bind. Required for the hook to register/bind anything.
+ * Which instance {@link useGlobalViewModelInstance} uses: one saved in the
+ * file by `instanceName`, a new one with `useNew`, your own `instance`, or
+ * the view model's default instance. Leave out to get the default. Nothing
+ * is registered or bound without `rive`.
  */
 export type UseGlobalViewModelInstanceParameters =
-  | { instanceName: string; useNew?: never; instance?: never; rive?: Rive | null }
-  | { useNew?: boolean; instanceName?: never; instance?: never; rive?: Rive | null }
-  | { instance?: ViewModelInstance | null; instanceName?: never; useNew?: never; rive?: Rive | null };
+  | {
+      /** The name of an instance saved in the file. */
+      instanceName: string;
+      useNew?: never;
+      instance?: never;
+      /**
+       * The Rive instance to register it with. Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    }
+  | {
+      /**
+       * Whether to create a new instance, with each property at its type's
+       * default value, such as `0` or `""`.
+       */
+      useNew?: boolean;
+      instanceName?: never;
+      instance?: never;
+      /**
+       * The Rive instance to register it with. Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    }
+  | {
+      /**
+       * An instance you already have, to use instead of getting one from the
+       * view model. Can be `null` while it loads.
+       */
+      instance?: ViewModelInstance | null;
+      instanceName?: never;
+      useNew?: never;
+      /**
+       * The Rive instance to register it with. Can be `null` while it loads.
+       */
+      rive?: Rive | null;
+    };
 
 /**
  * Parameters for interacting with trigger properties of a ViewModelInstance

@@ -257,171 +257,229 @@ export type UseGlobalViewModelInstanceParameters =
       rive?: Rive | null;
     };
 
-/**
- * Parameters for interacting with trigger properties of a ViewModelInstance
- * @property onTrigger - Callback that runs when the trigger fires
- */
+/** Options for {@link useViewModelInstanceTrigger}. */
 export type UseViewModelInstanceTriggerParameters = {
+  /**
+   * Called each time the trigger fires, whether you fire it or the graphic
+   * does.
+   */
   onTrigger?: () => void;
 };
 
+/** What {@link useViewModelInstanceNumber} returns. */
 export type UseViewModelInstanceNumberResult = {
   /**
-   * The current value of the number.
+   * The property's value, or `null` until the property is found. It updates
+   * on the bound Rive instance's next frame, not as soon as you set it.
    */
   value: number | null;
   /**
-   * Set the value of the number.
-   * @param value - The value to set the number to.
+   * Sets the property's value. Does nothing until the property is found.
+   *
+   * @param value - The new value.
    */
   setValue: (value: number) => void;
 };
+
+/** What {@link useViewModelInstanceString} returns. */
 export type UseViewModelInstanceStringResult = {
   /**
-   * The current value of the string.
+   * The property's value, or `null` until the property is found. It updates
+   * on the bound Rive instance's next frame, not as soon as you set it.
    */
   value: string | null;
   /**
-   * Set the value of the string.
-   * @param value - The value to set the string to.
+   * Sets the property's value. Does nothing until the property is found.
+   *
+   * @param value - The new value.
    */
   setValue: (value: string) => void;
 };
+
+/** What {@link useViewModelInstanceBoolean} returns. */
 export type UseViewModelInstanceBooleanResult = {
   /**
-   * The current value of the boolean.
+   * The property's value, or `null` until the property is found. It updates
+   * on the bound Rive instance's next frame, not as soon as you set it.
    */
   value: boolean | null;
   /**
-   * Set the value of the boolean.
-   * @param value - The value to set the boolean to.
+   * Sets the property's value. Does nothing until the property is found.
+   *
+   * @param value - The new value.
    */
   setValue: (value: boolean) => void;
 };
 
+/**
+ * What {@link useViewModelInstanceColor} returns. The setters do nothing
+ * until the property is found. Color channels go from 0 to 255.
+ */
 export type UseViewModelInstanceColorResult = {
   /**
-   * The current value of the color.
+   * The property's value as a 32-bit ARGB integer, such as `0xFFFF0000`, or
+   * `null` until the property is found. It updates on the bound Rive
+   * instance's next frame, not as soon as you set it.
    */
   value: number | null;
   /**
-   * Set the value of the color.
-   * @param value - The value to set the color to.
+   * Sets the color and its alpha.
+   *
+   * @param value - A 32-bit ARGB integer, such as `0xFFFF0000`.
    */
   setValue: (value: number) => void;
   /**
-   * Set the red value of the color.
-   * @param r - The red value to set the color to.
+   * Sets the color, keeping its alpha.
+   *
+   * @param r - Red.
+   * @param g - Green.
+   * @param b - Blue.
    */
   setRgb: (r: number, g: number, b: number) => void;
   /**
-   * Set the red, green, blue, and alpha values of the color.
-   * @param r - The red value to set the color to.
-   * @param g - The green value to set the color to.
-   * @param b - The blue value to set the color to.
-   * @param a - The alpha value to set the color to.
+   * Sets the color and its alpha.
+   *
+   * @param r - Red.
+   * @param g - Green.
+   * @param b - Blue.
+   * @param a - Alpha.
    */
   setRgba: (r: number, g: number, b: number, a: number) => void;
   /**
-   * Set the alpha value of the color.
-   * @param a - The alpha value to set the color to.
+   * Sets the alpha, keeping the color.
+   *
+   * @param a - Alpha.
    */
   setAlpha: (a: number) => void;
   /**
-   * Set the opacity value of the color.
-   * @param o - The opacity value to set the color to.
+   * Sets the alpha as an opacity, keeping the color.
+   *
+   * @param o - Opacity, from 0 to 1. Values outside the range are clamped.
    */
   setOpacity: (o: number) => void;
 };
 
+/** What {@link useViewModelInstanceEnum} returns. */
 export type UseViewModelInstanceEnumResult = {
   /**
-   * The current value of the enum.
+   * The name of the property's value, or `null` until the property is found.
+   * It updates on the bound Rive instance's next frame, not as soon as you
+   * set it.
    */
   value: string | null;
   /**
-   * Set the value of the enum.
-   * @param value - The value to set the enum to.
+   * Sets the property's value by name. Does nothing until the property is
+   * found, or if `value` isn't one of `values`.
+   *
+   * @param value - One of `values`.
    */
   setValue: (value: string) => void;
   /**
-   * The values of the enum.
+   * The values the property can take, in order. Empty until the property is
+   * found.
    */
   values: string[];
 };
 
+/** What {@link useViewModelInstanceTrigger} returns. */
 export type UseViewModelInstanceTriggerResult = {
-  /**
-   * Fires the property trigger.
-   */
+  /** Fires the trigger. Does nothing until the property is found. */
   trigger: () => void;
 };
 
+/**
+ * An image decoded with {@link decodeImage}, to set on an image property
+ * with {@link useViewModelInstanceImage}.
+ */
 export type RiveRenderImage = Awaited<ReturnType<typeof decodeImage>>;
 
+/** What {@link useViewModelInstanceImage} returns. */
 export type UseViewModelInstanceImageResult = {
   /**
-   * Set the value of the image.
-   * @param value - The image to set.
+   * Sets the property's image. Does nothing until the property is found.
+   *
+   * @param value - An image decoded with {@link decodeImage}, or `null` to
+   *   clear it.
    */
   setValue: (value: RiveRenderImage | null) => void;
 };
 
+/**
+ * A font decoded with {@link decodeFont}, to set on a font property with
+ * {@link useViewModelInstanceFont}.
+ */
 export type RiveDecodedFont = Awaited<ReturnType<typeof decodeFont>>;
 
+/** What {@link useViewModelInstanceFont} returns. */
 export type UseViewModelInstanceFontResult = {
   /**
-   * Set the value of the font.
-   * @param value - The decoded font to set (from `decodeFont`), or null to clear.
+   * Sets the property's font. Does nothing until the property is found.
+   *
+   * @param value - A font decoded with {@link decodeFont}, or `null` to
+   *   clear it.
    */
   setValue: (value: RiveDecodedFont | null) => void;
 };
 
+/**
+ * What {@link useViewModelInstanceList} returns. The functions do nothing
+ * until the property is found.
+ */
 export type UseViewModelInstanceListResult = {
-  /**
-   * The current length of the list.
-   */
+  /** The number of instances in the list, or `0` until it's found. */
   length: number;
   /**
-   * Add an instance to the end of the list.
-   * @param instance - The ViewModelInstance to add.
+   * Adds an instance to the end of the list.
+   *
+   * @param instance - The instance to add.
    */
   addInstance: (instance: ViewModelInstance) => void;
   /**
-   * Add an instance at a specific index in the list.
-   * @param instance - The ViewModelInstance to add.
-   * @param index - The index to add the instance at.
-   * @returns True if the instance was successfully added, false otherwise.
+   * Inserts an instance into the list.
+   *
+   * @param instance - The instance to add.
+   * @param index - Where to insert it, from 0 to `length`.
+   * @returns Whether it was added: `false` if `index` is out of range or
+   *   the property isn't found.
    */
   addInstanceAt: (instance: ViewModelInstance, index: number) => boolean;
   /**
-   * Remove an instance from the list.
-   * @param instance - The ViewModelInstance to remove.
+   * Removes an instance from the list.
+   *
+   * @param instance - The instance to remove.
    */
   removeInstance: (instance: ViewModelInstance) => void;
   /**
-   * Remove an instance at a specific index from the list.
-   * @param index - The index to remove the instance from.
+   * Removes the instance at a position in the list. Does nothing if `index`
+   * is out of range.
+   *
+   * @param index - From 0 to `length` - 1.
    */
   removeInstanceAt: (index: number) => void;
   /**
-   * Get an instance at a specific index from the list.
-   * @param index - The index to get the instance from.
-   * @returns The ViewModelInstance at the index, or null if not found.
+   * The instance at a position in the list.
+   *
+   * @param index - From 0 to `length` - 1.
+   * @returns The instance, or `null` if `index` is out of range or the
+   *   property isn't found.
    */
   getInstanceAt: (index: number) => ViewModelInstance | null;
   /**
-   * Swap two instances in the list.
-   * @param a - The first index.
-   * @param b - The second index.
+   * Swaps two instances in the list. Does nothing if either index is out of
+   * range.
+   *
+   * @param a - The position of the first instance.
+   * @param b - The position of the second instance.
    */
   swap: (a: number, b: number) => void;
 };
 
+/** What {@link useViewModelInstanceArtboard} returns. */
 export type UseViewModelInstanceArtboardResult = {
   /**
-   * Set the value of the artboard.
-   * @param value - The artboard to set.
+   * Sets the property's artboard. Does nothing until the property is found.
+   *
+   * @param value - An artboard from {@link Rive.getBindableArtboard}.
    */
   setValue: (
     value: ViewModelInstanceArtboard extends { value: infer T } ? T : never

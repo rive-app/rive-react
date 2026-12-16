@@ -4,12 +4,14 @@ import { UseViewModelInstanceNumberResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with number properties of a ViewModelInstance.
+ * Reads and sets a number property of a view model instance. The component
+ * re-renders when the value changes, whether you set it or the graphic does.
  *
- * @param params - Parameters for interacting with number properties
- * @param params.path - Path to the number property (e.g. "speed" or "group/speed")
- * @param params.viewModelInstance - The ViewModelInstance containing the number property
- * @returns An object with the number value and a setter function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"speed"` or `"car/speed"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns The value and a setter.
  */
 export default function useViewModelInstanceNumber(
     path: string,

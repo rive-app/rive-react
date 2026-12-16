@@ -4,12 +4,14 @@ import { UseViewModelInstanceStringResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 
 /**
- * Hook for interacting with string properties of a ViewModelInstance.
+ * Reads and sets a string property of a view model instance. The component
+ * re-renders when the value changes, whether you set it or the graphic does.
  *
- * @param params - Parameters for interacting with string properties
- * @param params.path - Path to the property (e.g. "text" or "nested/text")
- * @param params.viewModelInstance - The ViewModelInstance containing the string property
- * @returns An object with the string value and a setter function
+ * @param path - The property's name, or a `/`-separated path through nested
+ *   view model instances: `"title"` or `"card/title"`.
+ * @param viewModelInstance - The instance that holds the property, bound to
+ *   a Rive instance. Can be `null` while it loads.
+ * @returns The value and a setter.
  */
 export default function useViewModelInstanceString(
     path: string,

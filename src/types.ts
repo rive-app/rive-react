@@ -320,8 +320,10 @@ export type UseViewModelInstanceBooleanResult = {
  */
 export type UseViewModelInstanceColorResult = {
   /**
-   * The property's value as a 32-bit ARGB integer, such as `0xFFFF0000`, or
-   * `null` until the property is found. It updates on the bound Rive
+   * The property's value as a signed 32-bit ARGB integer, or `null` until
+   * the property is found. Colors with an alpha of 128 or more, such as any
+   * opaque color, read as negative numbers: use `value >>> 0` to compare it
+   * with a hex literal like `0xFFFF0000`. It updates on the bound Rive
    * instance's next frame, not as soon as you set it.
    */
   value: number | null;

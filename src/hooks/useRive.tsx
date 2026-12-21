@@ -53,10 +53,10 @@ function RiveComponent({
  * Creates a Rive instance and a component to render its canvas. `rive` stays
  * `null` until the file has loaded.
  *
- * `riveParams` is read once, when the canvas mounts, and later changes are
- * ignored, except for `animations`. The Rive instance is cleaned up when the
- * canvas unmounts. By default, it stops rendering while the canvas is out of
- * view.
+ * `riveParams` is read once, when the Rive instance is created: after the
+ * canvas mounts and `riveParams` isn't `null`. Later changes are ignored,
+ * except for `animations`. The Rive instance is cleaned up when the canvas
+ * unmounts. By default, it stops rendering while the canvas is out of view.
  *
  * @param riveParams - What to load and play. Pass `null` to wait until you
  *   have it.

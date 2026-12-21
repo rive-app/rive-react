@@ -105,12 +105,11 @@ export interface RiveProps {
   /**
    * When true, the runtime acts on special Rive Events itself. For example,
    * when the state machine reports an OpenUrlEvent, the browser may open its
-   * URL. Off by default to prevent unwanted side effects: handle these
-   * events by subscribing to {@link EventType.RiveEvent} instead.
+   * URL. Off by default to prevent unwanted side effects.
    *
    * @defaultValue false
-   * @deprecated Subscribing to Rive Events at runtime is deprecated and will
-   *   be removed in a future major version. Use data binding instead. See
+   * @deprecated Rive Events are deprecated and will be removed in a future
+   *   major version. Use data binding instead. See
    *   {@link https://rive.app/docs/editor/data-binding/migration-guide#communicating-with-code-via-events}.
    */
   automaticallyHandleEvents?: boolean;
@@ -118,8 +117,9 @@ export interface RiveProps {
 
 /**
  * Plays a Rive file in a canvas sized to a container `<div>`. It always
- * autoplays. To control playback, read the Rive instance or use data binding,
- * use {@link useRive} instead.
+ * autoplays. To control playback or use data binding, use {@link useRive}
+ * instead. Props are read once: to load a different `src`, change the
+ * component's `key`.
  *
  * The container fills its parent. Pass `className` to size it with your own
  * CSS instead: the default size and any `style` are dropped, so give the

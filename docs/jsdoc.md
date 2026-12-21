@@ -91,8 +91,10 @@ instead of listing them with `@property`.
 ### Links
 
 - Link other API with `{@link}`: `{@link useRive}`, `{@link RiveState.rive}`.
-- Web runtime API links the same way, because `index.ts` re-exports it:
-  `{@link Layout}`, `{@link ViewModelInstance}`.
+- Web runtime API links the same way, but a link only resolves if the name
+  is in scope in that file: `index.ts` re-exporting it isn't enough. Import
+  it there (`import type { Fit } from '@rive-app/canvas'`), or the docs
+  generator can't resolve the link.
 - Parameters can't be linked. Put them in backticks.
 - Link docs pages with the full URL: `{@link https://rive.app/docs/...}`.
 

@@ -1,5 +1,8 @@
 import { useCallback } from 'react';
 import { ViewModelInstance, ViewModelInstanceArtboard } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { Rive } from '@rive-app/canvas';
 import { UseViewModelInstanceArtboardResult } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 

@@ -1,5 +1,8 @@
 import { useCallback } from 'react';
 import { ViewModelInstance, ViewModelInstanceAssetImage } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { decodeImage } from '@rive-app/canvas';
 import { UseViewModelInstanceImageResult, RiveRenderImage } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 

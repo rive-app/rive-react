@@ -6,6 +6,9 @@ import {
   useRef,
 } from 'react';
 import { Bounds } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { Rive } from '@rive-app/canvas';
 import { Dimensions, UseRiveOptions } from '../types';
 import useDevicePixelRatio from './useDevicePixelRatio';
 import useContainerSize from './useContainerSize';

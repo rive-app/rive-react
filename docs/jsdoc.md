@@ -94,7 +94,12 @@ instead of listing them with `@property`.
 - Web runtime API links the same way, but a link only resolves if the name
   is in scope in that file: `index.ts` re-exporting it isn't enough. Import
   it there (`import type { Fit } from '@rive-app/canvas'`), or the docs
-  generator can't resolve the link.
+  generator can't resolve the link. ESLint doesn't count `{@link}` as a use,
+  so put an import that only docs use on its own line after
+  `// eslint-disable-next-line @typescript-eslint/no-unused-vars`.
+- A link can't reach a member of a union type, such as
+  `UseRiveParameters.onRiveReady`. Link the type and name the member in
+  backticks.
 - Parameters can't be linked. Put them in backticks.
 - Link docs pages with the full URL: `{@link https://rive.app/docs/...}`.
 

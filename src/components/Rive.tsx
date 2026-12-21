@@ -1,4 +1,7 @@
 import { Layout } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { Alignment, Fit } from '@rive-app/canvas';
 import React, { ComponentProps } from 'react';
 import useRive from '../hooks/useRive';
 

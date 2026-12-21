@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import type { ViewModel, ViewModelInstance } from '@rive-app/canvas';
 import { UseViewModelInstanceParameters } from '../types';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { UseRiveParameters } from '../types';
 import { scheduleBind } from '../bindScheduler';
 import { resolveViewModelInstance } from '../resolveViewModelInstance';
 
@@ -14,7 +17,7 @@ import { resolveViewModelInstance } from '../resolveViewModelInstance';
  * A new copy is made whenever a parameter changes.
  *
  * The bind happens after the first frame is drawn. To bind before it, use
- * {@link UseRiveParameters.onRiveReady} instead.
+ * the `onRiveReady` option of {@link UseRiveParameters} instead.
  *
  * @param viewModel - The view model, from {@link useViewModel}. Can be
  *   `null` while it loads.

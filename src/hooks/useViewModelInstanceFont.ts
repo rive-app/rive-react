@@ -1,5 +1,8 @@
 import { useCallback } from 'react';
 import { ViewModelInstance, ViewModelInstanceAssetFont } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { decodeFont } from '@rive-app/canvas';
 import { UseViewModelInstanceFontResult, RiveDecodedFont } from '../types';
 import { useViewModelInstanceProperty } from './useViewModelInstanceProperty';
 

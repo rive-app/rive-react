@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import type { ViewModel, ViewModelInstance } from '@rive-app/canvas';
+// Only used by {@link} in the docs.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { Rive } from '@rive-app/canvas';
 import { UseGlobalViewModelInstanceParameters } from '../types';
 import { scheduleBind } from '../bindScheduler';
 import { resolveViewModelInstance } from '../resolveViewModelInstance';
